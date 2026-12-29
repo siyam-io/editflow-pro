@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Loader2, Zap } from 'lucide-react';
 import { hostBridge } from '@/bridge/hostBridge';
+import { ScrubNumber } from '@/components/ScrubNumber';
 import type { ModuleProps } from '@/modules/types';
 import type { TextPresetId } from '@/types/plugin';
 
@@ -112,6 +113,16 @@ export const TextPresetsModule: React.FC<ModuleProps> = ({ busyAction, runAction
               {s.label}
             </button>
           ))}
+          <ScrubNumber
+            value={durationSec}
+            step={0.05}
+            min={0.1}
+            max={5}
+            unit="s"
+            precision={2}
+            onLiveChange={(v) => setDurationSec(v)}
+            onCommit={(v) => setDurationSec(v)}
+          />
         </div>
       </div>
 

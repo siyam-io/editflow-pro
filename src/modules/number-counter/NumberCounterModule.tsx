@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Hash, Play } from 'lucide-react';
 import { hostBridge } from '@/bridge/hostBridge';
+import { ScrubNumber } from '@/components/ScrubNumber';
 import type { ModuleProps } from '@/modules/types';
 import type { CounterDurationMode, CounterEasing } from '@/types/plugin';
 
@@ -68,26 +69,28 @@ export const NumberCounterModule: React.FC<ModuleProps> = ({ busyAction, runActi
         </span>
       </div>
 
-      {/* Start / End Numbers */}
+      {/* Start / End Numbers (AE Hot-Text Scrubbers) */}
       <div className="grid grid-cols-2 gap-2">
-        <label className="space-y-1 text-[10px] text-slate-400">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] text-slate-400 bg-[#12151B] border border-white/[0.06] rounded-md px-2 py-1">
           <span>Start</span>
-          <input
-            type="number"
+          <ScrubNumber
             value={startValue}
-            onChange={(e) => setStartValue(parseFloat(e.target.value) || 0)}
-            className="w-full h-7 px-2 rounded bg-[#0F1115] border border-white/[0.12] text-[11px] font-mono text-white focus:outline-none focus:border-emerald-500"
+            step={1}
+            precision={decimals}
+            onLiveChange={(v) => setStartValue(v)}
+            onCommit={(v) => setStartValue(v)}
           />
-        </label>
-        <label className="space-y-1 text-[10px] text-slate-400">
+        </div>
+        <div className="flex items-center justify-between gap-1.5 text-[10px] text-slate-400 bg-[#12151B] border border-white/[0.06] rounded-md px-2 py-1">
           <span>End</span>
-          <input
-            type="number"
+          <ScrubNumber
             value={endValue}
-            onChange={(e) => setEndValue(parseFloat(e.target.value) || 0)}
-            className="w-full h-7 px-2 rounded bg-[#0F1115] border border-white/[0.12] text-[11px] font-mono text-white focus:outline-none focus:border-emerald-500"
+            step={10}
+            precision={decimals}
+            onLiveChange={(v) => setEndValue(v)}
+            onCommit={(v) => setEndValue(v)}
           />
-        </label>
+        </div>
       </div>
 
       {/* Duration Mode */}
@@ -119,15 +122,16 @@ export const NumberCounterModule: React.FC<ModuleProps> = ({ busyAction, runActi
 
         {durationMode === 'custom' && (
           <div className="flex items-center justify-between gap-2 text-[10px] text-slate-400">
-            <span>Duration (sec)</span>
-            <input
-              type="number"
+            <span>Duration</span>
+            <ScrubNumber
+              value={durationSec}
               step={0.1}
               min={0.1}
               max={60}
-              value={durationSec}
-              onChange={(e) => setDurationSec(parseFloat(e.target.value) || 1)}
-              className="w-20 h-6 px-2 rounded bg-[#0F1115] border border-white/[0.12] text-[10.5px] font-mono text-sky-300 text-right focus:outline-none focus:border-sky-500"
+              unit="s"
+              precision={2}
+              onLiveChange={(v) => setDurationSec(v)}
+              onCommit={(v) => setDurationSec(v)}
             />
           </div>
         )}

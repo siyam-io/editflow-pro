@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { hostBridge } from '@/bridge/hostBridge';
+import { ScrubNumber } from '@/components/ScrubNumber';
 import type { ModuleProps } from '@/modules/types';
 
 export const TaperControlModule: React.FC<ModuleProps> = ({ busyAction, runAction }) => {
@@ -35,13 +36,15 @@ export const TaperControlModule: React.FC<ModuleProps> = ({ busyAction, runActio
           onChange={(e) => setStartLength(Number(e.target.value))}
           className="flex-1 accent-sky-500 h-1 bg-white/15 rounded cursor-pointer"
         />
-        <input
-          type="number"
+        <ScrubNumber
+          value={startLength}
+          step={1}
           min={0}
           max={100}
-          value={startLength}
-          onChange={(e) => setStartLength(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-          className="w-11 h-6 px-1.5 rounded bg-[#0F1115] border border-white/[0.12] text-[10.5px] text-center font-mono text-slate-100 focus:outline-none focus:border-sky-500"
+          unit="%"
+          precision={0}
+          onLiveChange={(v) => setStartLength(v)}
+          onCommit={(v) => setStartLength(v)}
         />
       </div>
 
@@ -56,13 +59,15 @@ export const TaperControlModule: React.FC<ModuleProps> = ({ busyAction, runActio
           onChange={(e) => setEndLength(Number(e.target.value))}
           className="flex-1 accent-sky-500 h-1 bg-white/15 rounded cursor-pointer"
         />
-        <input
-          type="number"
+        <ScrubNumber
+          value={endLength}
+          step={1}
           min={0}
           max={100}
-          value={endLength}
-          onChange={(e) => setEndLength(Math.max(0, Math.min(100, Number(e.target.value) || 0)))}
-          className="w-11 h-6 px-1.5 rounded bg-[#0F1115] border border-white/[0.12] text-[10.5px] text-center font-mono text-slate-100 focus:outline-none focus:border-sky-500"
+          unit="%"
+          precision={0}
+          onLiveChange={(v) => setEndLength(v)}
+          onCommit={(v) => setEndLength(v)}
         />
       </div>
 

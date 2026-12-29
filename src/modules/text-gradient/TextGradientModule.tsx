@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { hostBridge } from '@/bridge/hostBridge';
+import { ScrubNumber } from '@/components/ScrubNumber';
 import type { ModuleProps } from '@/modules/types';
 import type { GradientDirection } from '@/types/plugin';
 
@@ -229,9 +230,16 @@ export const TextGradientModule: React.FC<ModuleProps> = ({ busyAction, runActio
             onChange={(e) => setGlowPercent(Number(e.target.value))}
             className="flex-1 h-1 accent-emerald-500 bg-white/15 rounded cursor-pointer"
           />
-          <span className="w-9 text-right font-mono text-emerald-300 tabular-nums shrink-0">
-            {glowPercent}%
-          </span>
+          <ScrubNumber
+            value={glowPercent}
+            step={2}
+            min={0}
+            max={200}
+            unit="%"
+            precision={0}
+            onLiveChange={(v) => setGlowPercent(v)}
+            onCommit={(v) => setGlowPercent(v)}
+          />
         </div>
       )}
 
