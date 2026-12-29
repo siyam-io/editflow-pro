@@ -9,7 +9,7 @@ Unified, commercial-grade Adobe CEP 12 extension for **Adobe Premiere Pro 2026**
 Because the compiled `dist/` bundle is included in this repository, you do **not** even need Node.js to install the plugin on another PC:
 
 ```powershell
-git clone https://github.com/Ssiyam0123/editflow-pro.git
+git clone https://github.com/siyam-io/editflow-pro.git
 cd editflow-pro
 .\install.ps1
 ```
