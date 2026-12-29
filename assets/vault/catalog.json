@@ -1,0 +1,753 @@
+{
+  "version": "2.0.0",
+  "edition": "SaaS Visual Vault Phase 1",
+  "generatedAt": "2026-12-23T19:19:27.375Z",
+  "totalItems": 41,
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "ali",
+      "label": "Ali Pack"
+    },
+    {
+      "id": "maps",
+      "label": "Maps"
+    },
+    {
+      "id": "news",
+      "label": "News"
+    },
+    {
+      "id": "charts",
+      "label": "Charts"
+    },
+    {
+      "id": "social",
+      "label": "Social"
+    },
+    {
+      "id": "fx",
+      "label": "FX"
+    }
+  ],
+  "items": [
+    {
+      "id": "map-route-3stop",
+      "name": "3-Stop Route Map",
+      "category": "maps",
+      "tier": "pro",
+      "layout": "map-route",
+      "defaultTitle": "দিল্লি → কলকাতা → ঢাকা",
+      "defaultSubtitle": "Route Investigation",
+      "sfx": "whoosh",
+      "tags": [
+        "map",
+        "route",
+        "geo",
+        "india",
+        "bangladesh",
+        "border",
+        "bangla"
+      ]
+    },
+    {
+      "id": "map-border-block",
+      "name": "Border Blocked (X)",
+      "category": "maps",
+      "tier": "pro",
+      "layout": "map-blocked",
+      "defaultTitle": "সীমান্ত বন্ধ!",
+      "defaultSubtitle": "ACCESS DENIED · CHECKPOINT",
+      "sfx": "stamp",
+      "tags": [
+        "map",
+        "border",
+        "block",
+        "x",
+        "denied",
+        "bangla"
+      ]
+    },
+    {
+      "id": "map-pin-spotlight",
+      "name": "Location Pin Drop",
+      "category": "maps",
+      "tier": "free",
+      "layout": "map-pin",
+      "defaultTitle": "নয়াদিল্লি, ভারত",
+      "defaultSubtitle": "KEY LOCATION PINNED",
+      "sfx": "pop",
+      "tags": [
+        "map",
+        "pin",
+        "location",
+        "city",
+        "geo"
+      ]
+    },
+    {
+      "id": "map-flight-arc",
+      "name": "Flight Path Arc",
+      "category": "maps",
+      "tier": "pro",
+      "layout": "map-route",
+      "defaultTitle": "ঢাকা ✈ দিল্লি",
+      "defaultSubtitle": "DIPLOMATIC TRANSIT",
+      "sfx": "whoosh",
+      "tags": [
+        "map",
+        "flight",
+        "travel",
+        "arc",
+        "route"
+      ]
+    },
+    {
+      "id": "map-zone-alert",
+      "name": "Hotspot Zone Alert",
+      "category": "maps",
+      "tier": "agency",
+      "layout": "map-blocked",
+      "defaultTitle": "HIGH ALERT ZONE",
+      "defaultSubtitle": "SENSITIVE INTELLIGENCE REGION",
+      "sfx": "beep",
+      "tags": [
+        "map",
+        "alert",
+        "zone",
+        "red",
+        "news"
+      ]
+    },
+    {
+      "id": "map-geo-compare",
+      "name": "Two-Country Split",
+      "category": "maps",
+      "tier": "pro",
+      "layout": "scoreboard-comparison",
+      "defaultTitle": "ঢাকা বনাম দিল্লি",
+      "defaultSubtitle": "Diplomatic Standoff",
+      "leftHeading": "BANGLADESH",
+      "rightHeading": "INDIA",
+      "sfx": "whoosh",
+      "tags": [
+        "map",
+        "split",
+        "country",
+        "compare"
+      ]
+    },
+    {
+      "id": "news-stamp-visa",
+      "name": "VISA BLOCKED Stamp",
+      "category": "news",
+      "tier": "pro",
+      "layout": "stamp-alert",
+      "defaultTitle": "VISA BLOCKED",
+      "defaultSubtitle": "CASE FILE · 2014",
+      "sfx": "stamp",
+      "tags": [
+        "stamp",
+        "visa",
+        "blocked",
+        "red",
+        "evidence",
+        "news"
+      ]
+    },
+    {
+      "id": "news-stamp-exposed",
+      "name": "EXPOSED Red Stamp",
+      "category": "news",
+      "tier": "pro",
+      "layout": "stamp-alert",
+      "defaultTitle": "EXPOSED",
+      "defaultSubtitle": "FACT CHECK RESULT",
+      "sfx": "stamp",
+      "tags": [
+        "stamp",
+        "exposed",
+        "fake",
+        "alert",
+        "news"
+      ]
+    },
+    {
+      "id": "news-stamp-classified",
+      "name": "CONFIDENTIAL File",
+      "category": "news",
+      "tier": "agency",
+      "layout": "stamp-alert",
+      "defaultTitle": "CONFIDENTIAL",
+      "defaultSubtitle": "INTERNAL BRIEFING",
+      "sfx": "shutter",
+      "tags": [
+        "stamp",
+        "secret",
+        "classified",
+        "intel",
+        "documentary"
+      ]
+    },
+    {
+      "id": "news-paper-highlight",
+      "name": "Newspaper Highlighter",
+      "category": "news",
+      "tier": "pro",
+      "layout": "news-highlight",
+      "defaultTitle": "“সর্বনাশের মূল কারণ ছিল ভুল তথ্য”",
+      "defaultSubtitle": "SOURCE · ARCHIVE REPORT",
+      "sfx": "shutter",
+      "tags": [
+        "newspaper",
+        "highlight",
+        "quote",
+        "vox",
+        "yellow",
+        "bangla"
+      ]
+    },
+    {
+      "id": "news-breaking-bar",
+      "name": "Breaking News Ticker",
+      "category": "news",
+      "tier": "free",
+      "layout": "breaking-bar",
+      "defaultTitle": "BREAKING: বড় রাজনৈতিক মোড়",
+      "defaultSubtitle": "LIVE ANALYSIS",
+      "sfx": "beep",
+      "tags": [
+        "breaking",
+        "news",
+        "ticker",
+        "lower-third",
+        "bangla"
+      ]
+    },
+    {
+      "id": "news-detective-card",
+      "name": "Detective Evidence Card",
+      "category": "news",
+      "tier": "pro",
+      "layout": "bullet-overlay",
+      "defaultTitle": "RAW, CIA, DGFI, NSI",
+      "defaultSubtitle": "CONNECTION BOARD",
+      "sfx": "glitch",
+      "tags": [
+        "detective",
+        "board",
+        "intel",
+        "evidence",
+        "agencies"
+      ]
+    },
+    {
+      "id": "news-chapter-01",
+      "name": "Chapter Card 01",
+      "category": "news",
+      "tier": "free",
+      "layout": "chapter-card",
+      "defaultTitle": "পটভূমি ও মূল প্রশ্ন",
+      "defaultSubtitle": "CHAPTER BREAK",
+      "numberLabel": "01",
+      "sfx": "whoosh",
+      "tags": [
+        "chapter",
+        "title",
+        "card",
+        "documentary",
+        "bangla"
+      ]
+    },
+    {
+      "id": "news-lower-third",
+      "name": "Glass Lower Third",
+      "category": "news",
+      "tier": "free",
+      "layout": "lower-third-glass",
+      "defaultTitle": "গোলাম মাওলা রনি",
+      "defaultSubtitle": "রাজনৈতিক বিশ্লেষক",
+      "sfx": "pop",
+      "tags": [
+        "lower-third",
+        "speaker",
+        "name",
+        "glass",
+        "bangla"
+      ]
+    },
+    {
+      "id": "chart-1-vs-99",
+      "name": "1% vs 99% Split Meter",
+      "category": "charts",
+      "tier": "pro",
+      "layout": "stat-counter",
+      "defaultTitle": "1% vs 99%",
+      "defaultSubtitle": "১% ফ্রন্টলাইনে · ৯৯% আড়ালে",
+      "statValue": "1% vs 99%",
+      "sfx": "impact",
+      "tags": [
+        "stat",
+        "chart",
+        "split",
+        "percent",
+        "ratio",
+        "bangla"
+      ]
+    },
+    {
+      "id": "chart-growth-pop",
+      "name": "Big Stat Counter",
+      "category": "charts",
+      "tier": "free",
+      "layout": "stat-counter",
+      "defaultTitle": "+164%",
+      "defaultSubtitle": "Audience Retention Lift",
+      "statValue": "+164%",
+      "sfx": "pop",
+      "tags": [
+        "stat",
+        "counter",
+        "number",
+        "growth",
+        "kpi"
+      ]
+    },
+    {
+      "id": "chart-money-cost",
+      "name": "Budget / Cost Counter",
+      "category": "charts",
+      "tier": "pro",
+      "layout": "stat-counter",
+      "defaultTitle": "৩০০ কোটি",
+      "defaultSubtitle": "৩০০ আসন × ১ কোটি / আসন",
+      "statValue": "৳৩০০ কোটি",
+      "sfx": "tick",
+      "tags": [
+        "money",
+        "budget",
+        "cost",
+        "finance",
+        "bangla"
+      ]
+    },
+    {
+      "id": "chart-bar-compare",
+      "name": "Animated Bar Comparison",
+      "category": "charts",
+      "tier": "pro",
+      "layout": "bar-chart",
+      "defaultTitle": "2024 vs 2026 Impact",
+      "defaultSubtitle": "DATA VISUALIZATION",
+      "leftHeading": "BEFORE (24%)",
+      "rightHeading": "AFTER (86%)",
+      "sfx": "tick",
+      "tags": [
+        "bar",
+        "chart",
+        "graph",
+        "data",
+        "compare"
+      ]
+    },
+    {
+      "id": "chart-timeline-3step",
+      "name": "3-Step Timeline Flow",
+      "category": "charts",
+      "tier": "pro",
+      "layout": "timeline-3step",
+      "defaultTitle": "এনসিপি, জামায়াত, আওয়ামী লীগ",
+      "defaultSubtitle": "NARRATIVE SHIFT TIMELINE",
+      "sfx": "whoosh",
+      "tags": [
+        "timeline",
+        "steps",
+        "flow",
+        "narrative",
+        "bangla"
+      ]
+    },
+    {
+      "id": "chart-scoreboard-vs",
+      "name": "Old vs New Scoreboard",
+      "category": "charts",
+      "tier": "free",
+      "layout": "scoreboard-comparison",
+      "defaultTitle": "বয়ান বনাম বাস্তবতা",
+      "defaultSubtitle": "SIDE BY SIDE",
+      "leftHeading": "OLD CLAIM",
+      "rightHeading": "REALITY",
+      "sfx": "whoosh",
+      "tags": [
+        "scoreboard",
+        "vs",
+        "compare",
+        "split",
+        "bangla"
+      ]
+    },
+    {
+      "id": "chart-warning-alert",
+      "name": "Misinformation Alert",
+      "category": "charts",
+      "tier": "pro",
+      "layout": "callout-annotation",
+      "defaultTitle": "MISINFORMATION ALERT",
+      "defaultSubtitle": "সর্বনাশ: যাচাই করা হয়নি",
+      "sfx": "beep",
+      "tags": [
+        "warning",
+        "alert",
+        "misinformation",
+        "red",
+        "bangla"
+      ]
+    },
+    {
+      "id": "social-x-post",
+      "name": "X / Tweet Proof Card",
+      "category": "social",
+      "tier": "pro",
+      "layout": "social-post",
+      "defaultTitle": "@analysis_desk · Just now",
+      "defaultSubtitle": "“এই তথ্যটি যাচাই করলে পুরো চিত্রটাই বদলে যায়।”",
+      "sfx": "pop",
+      "tags": [
+        "twitter",
+        "x",
+        "tweet",
+        "social",
+        "proof",
+        "bangla"
+      ]
+    },
+    {
+      "id": "social-yt-comment",
+      "name": "YouTube Comment Card",
+      "category": "social",
+      "tier": "free",
+      "layout": "social-post",
+      "defaultTitle": "Top Viewer Comment · 1.2K Likes",
+      "defaultSubtitle": "“দারুণ বিশ্লেষণ, এই পয়েন্টটা কেউ বলেনি!”",
+      "sfx": "ui-click",
+      "tags": [
+        "youtube",
+        "comment",
+        "social",
+        "proof",
+        "bangla"
+      ]
+    },
+    {
+      "id": "social-chat-bubble",
+      "name": "WhatsApp Leak Bubble",
+      "category": "social",
+      "tier": "pro",
+      "layout": "chat-bubble",
+      "defaultTitle": "“ফাইলটা আজই পাঠানো দরকার ছিল।”",
+      "defaultSubtitle": "Received · 02:14 AM",
+      "sfx": "pop",
+      "tags": [
+        "whatsapp",
+        "chat",
+        "message",
+        "leak",
+        "proof"
+      ]
+    },
+    {
+      "id": "social-caption-bold",
+      "name": "Viral Kinetic Caption",
+      "category": "social",
+      "tier": "free",
+      "layout": "kinetic-captions",
+      "defaultTitle": "চেষ্টা করেও সীমান্ত পার হতে পারেননি!",
+      "defaultSubtitle": "KEY QUOTE",
+      "sfx": "pop",
+      "tags": [
+        "caption",
+        "subtitle",
+        "kinetic",
+        "viral",
+        "bangla"
+      ]
+    },
+    {
+      "id": "social-quote-minimal",
+      "name": "Editorial Quote Card",
+      "category": "social",
+      "tier": "pro",
+      "layout": "news-highlight",
+      "defaultTitle": "“Intellectual Dishonesty”",
+      "defaultSubtitle": "CRITICAL TAKEAWAY",
+      "sfx": "whoosh",
+      "tags": [
+        "quote",
+        "editorial",
+        "minimal",
+        "english"
+      ]
+    },
+    {
+      "id": "social-checklist",
+      "name": "Key Points Checklist",
+      "category": "social",
+      "tier": "free",
+      "layout": "bullet-overlay",
+      "defaultTitle": "প্রথম ২ সেকেন্ডে হুক, পজ কাটুন, স্পষ্ট CTA",
+      "defaultSubtitle": "SUMMARY POINTS",
+      "sfx": "tick",
+      "tags": [
+        "bullets",
+        "checklist",
+        "list",
+        "summary",
+        "bangla"
+      ]
+    },
+    {
+      "id": "ali-chapter-card-flip",
+      "name": "3D Card Chapter Flip",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-playing-card",
+      "defaultTitle": "Habit Systems",
+      "defaultSubtitle": "CHAPTER 01 · ♦",
+      "numberLabel": "01",
+      "sfx": "card-flip",
+      "tags": [
+        "ali",
+        "card",
+        "flip",
+        "chapter",
+        "coral",
+        "habit"
+      ]
+    },
+    {
+      "id": "ali-pastel-pills",
+      "name": "Pastel Keyword Pills",
+      "category": "ali",
+      "tier": "free",
+      "layout": "ali-pastel-pills",
+      "defaultTitle": "Focus, Energy, Calm",
+      "defaultSubtitle": "Core Pillars",
+      "sfx": "pop",
+      "tags": [
+        "ali",
+        "pastel",
+        "pills",
+        "keywords",
+        "arrow"
+      ]
+    },
+    {
+      "id": "ali-research-paper",
+      "name": "Research Paper Highlight",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-research-paper",
+      "defaultTitle": "Positive emotion broadens attention.",
+      "defaultSubtitle": "JOURNAL OF PRODUCTIVITY · 2024",
+      "sfx": "highlighter",
+      "tags": [
+        "ali",
+        "research",
+        "paper",
+        "highlighter",
+        "yellow",
+        "citation"
+      ]
+    },
+    {
+      "id": "ali-sticky-notes",
+      "name": "Pastel Sticky Notes",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-sticky-notes",
+      "defaultTitle": "Start tiny, Track daily, Have fun",
+      "defaultSubtitle": "WEEKLY NOTES",
+      "sfx": "card-flip",
+      "tags": [
+        "ali",
+        "sticky",
+        "post-it",
+        "notes",
+        "handwritten"
+      ]
+    },
+    {
+      "id": "ali-tape-checklist",
+      "name": "Tape-Mounted Checklist",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-tape-checklist",
+      "defaultTitle": "Deep work 90m, Walk outside, Journal",
+      "defaultSubtitle": "ON TRACK",
+      "sfx": "highlighter",
+      "tags": [
+        "ali",
+        "checklist",
+        "tape",
+        "notebook",
+        "track"
+      ]
+    },
+    {
+      "id": "ali-mindmap-nodes",
+      "name": "Mind-Map Flow Nodes",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-mindmap-nodes",
+      "defaultTitle": "Cue, Action, Reward",
+      "defaultSubtitle": "THE HABIT LOOP",
+      "sfx": "pop",
+      "tags": [
+        "ali",
+        "mindmap",
+        "flowchart",
+        "nodes",
+        "loop"
+      ]
+    },
+    {
+      "id": "ali-ranked-steps",
+      "name": "Ranked 1-2-3 Steps",
+      "category": "ali",
+      "tier": "free",
+      "layout": "ali-ranked-steps",
+      "defaultTitle": "Plan, Execute, Reflect",
+      "defaultSubtitle": "GOLD / SILVER / BRONZE",
+      "sfx": "pop",
+      "tags": [
+        "ali",
+        "ranked",
+        "medal",
+        "steps",
+        "123"
+      ]
+    },
+    {
+      "id": "ali-notification-stack",
+      "name": "Notification Stack",
+      "category": "ali",
+      "tier": "pro",
+      "layout": "ali-notification-stack",
+      "defaultTitle": "Calendar · Focus Block in 10m",
+      "defaultSubtitle": "Mail · 3 unread drafts ready",
+      "sfx": "ui-click",
+      "tags": [
+        "ali",
+        "notification",
+        "speech",
+        "bubble",
+        "macos",
+        "ios"
+      ]
+    },
+    {
+      "id": "fx-film-burn",
+      "name": "4K Film Burn Leak",
+      "category": "fx",
+      "tier": "free",
+      "layout": "transition-burn",
+      "defaultTitle": "Film Burn Overlay",
+      "defaultSubtitle": "Warm Amber Light Leak",
+      "sfx": "whoosh",
+      "tags": [
+        "transition",
+        "film",
+        "burn",
+        "leak",
+        "overlay",
+        "4k"
+      ]
+    },
+    {
+      "id": "fx-paper-texture",
+      "name": "Editorial Paper Grain",
+      "category": "fx",
+      "tier": "free",
+      "layout": "overlay-paper",
+      "defaultTitle": "Paper Texture Overlay",
+      "defaultSubtitle": "Subtle Documentary Grain",
+      "sfx": "whoosh",
+      "tags": [
+        "overlay",
+        "paper",
+        "grain",
+        "texture",
+        "vox"
+      ]
+    },
+    {
+      "id": "fx-whip-pan",
+      "name": "Smooth Whip Pan",
+      "category": "fx",
+      "tier": "pro",
+      "layout": "transition-whip",
+      "defaultTitle": "Whip Pan Transition",
+      "defaultSubtitle": "Fast Directional Cut",
+      "sfx": "whoosh",
+      "tags": [
+        "transition",
+        "whip",
+        "pan",
+        "fast",
+        "cut"
+      ]
+    },
+    {
+      "id": "fx-cross-dissolve",
+      "name": "Soft Cross Dissolve",
+      "category": "fx",
+      "tier": "free",
+      "layout": "transition-dissolve",
+      "defaultTitle": "Cross Dissolve",
+      "defaultSubtitle": "Smooth Fade Transition",
+      "sfx": "whoosh",
+      "tags": [
+        "transition",
+        "fade",
+        "dissolve",
+        "smooth"
+      ]
+    },
+    {
+      "id": "fx-conflict-alert",
+      "name": "Glitch Alert Banner",
+      "category": "fx",
+      "tier": "pro",
+      "layout": "callout-annotation",
+      "defaultTitle": "SYSTEM CONFLICT",
+      "defaultSubtitle": "অধিক সন্ন্যাসীতে গাজন নষ্ট",
+      "sfx": "glitch",
+      "tags": [
+        "glitch",
+        "alert",
+        "conflict",
+        "banner",
+        "bangla"
+      ]
+    },
+    {
+      "id": "fx-verdict-stamp",
+      "name": "FACT CHECK: FALSE",
+      "category": "fx",
+      "tier": "pro",
+      "layout": "stamp-alert",
+      "defaultTitle": "FAKE / UNVERIFIED",
+      "defaultSubtitle": "DISINFORMATION CHECK",
+      "sfx": "stamp",
+      "tags": [
+        "stamp",
+        "fake",
+        "fact-check",
+        "red"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "health-data",
+    "name": "Health & Data (Dark/Light)",
+    "shortName": "Health & Data",
+    "description": "Inter + Gradient Accent, frosted glassmorphism cards, high-contrast data charts.",
+    "themeMode": "dark",
+    "fonts": {
+      "primary": "Inter",
+      "secondary": "Inter"
+    },
+    "colors": {
+      "primary": "#F4F5F7",
+      "accent": "#22D3EE",
+      "accentSecondary": "#3B82F6",
+      "background": "#0D0F14",
+      "surface": "#161B26",
+      "text": "#F4F5F7",
+      "highlightA": "#22D3EE",
+      "highlightB": "#10B981"
+    },
+    "captionStyle": {
+      "id": "glass-gradient",
+      "label": "Glass Pill + Gradient Keyword",
+      "uppercase": false,
+      "backgroundBox": true,
+      "dualFont": false,
+      "keywordHighlight": true
+    },
+    "defaultTransition": "cross-dissolve",
+    "defaultSfxGainDb": -10,
+    "visualStyle": "glassmorphism",
+    "tags": ["Glassmorphism", "Gradient", "Charts"],
+    "locked": false
+  },
+  {
+    "id": "finance-retirement",
+    "name": "Finance & Retirement",
+    "shortName": "Finance",
+    "description": "Large bold sans-serif, high readability, clean blue/gold callouts, before/after tables.",
+    "themeMode": "dark",
+    "fonts": {
+      "primary": "Montserrat",
+      "secondary": "Inter"
+    },
+    "colors": {
+      "primary": "#FFFFFF",
+      "accent": "#D4AF37",
+      "accentSecondary": "#2563EB",
+      "background": "#0B1324",
+      "surface": "#142038",
+      "text": "#F8FAFC",
+      "highlightA": "#D4AF37",
+      "highlightB": "#3B82F6"
+    },
+    "captionStyle": {
+      "id": "bold-blue-gold",
+      "label": "Bold Sans + Gold/Blue Callouts",
+      "uppercase": true,
+      "backgroundBox": true,
+      "dualFont": false,
+      "keywordHighlight": true
+    },
+    "defaultTransition": "whip-pan",
+    "defaultSfxGainDb": -9,
+    "visualStyle": "authority",
+    "tags": ["Bold Sans", "Gold/Blue", "Tables"],
+    "locked": false
+  },
+  {
+    "id": "real-estate-retention",
+    "name": "Real Estate Retention",
+    "shortName": "Real Estate",
+    "description": "Bold white captions with Yellow/Red keyword highlights, numbered chapter cards, paper diagrams.",
+    "themeMode": "dark",
+    "fonts": {
+      "primary": "Oswald",
+      "secondary": "Inter"
+    },
+    "colors": {
+      "primary": "#FFFFFF",
+      "accent": "#FACC15",
+      "accentSecondary": "#EF4444",
+      "background": "#18181B",
+      "surface": "#27272A",
+      "text": "#FFFFFF",
+      "highlightA": "#FACC15",
+      "highlightB": "#EF4444"
+    },
+    "captionStyle": {
+      "id": "yellow-red-retention",
+      "label": "Bold White + Yellow/Red Keywords",
+      "uppercase": true,
+      "backgroundBox": false,
+      "dualFont": false,
+      "keywordHighlight": true
+    },
+    "defaultTransition": "film-burn",
+    "defaultSfxGainDb": -8,
+    "visualStyle": "retention",
+    "tags": ["Yellow/Red", "Chapters", "Paper FX"],
+    "locked": false
+  },
+  {
+    "id": "minimal-editorial",
+    "name": "Minimal Editorial (Arthur Style)",
+    "shortName": "Editorial",
+    "description": "Dual-font pairing (Inter + Playfair Display Italic), subtle paper texture, blue tracking lines, dark-grid graphs.",
+    "themeMode": "light",
+    "fonts": {
+      "primary": "Inter",
+      "secondary": "Playfair Display Italic"
+    },
+    "colors": {
+      "primary": "#111827",
+      "accent": "#2563EB",
+      "accentSecondary": "#64748B",
+      "background": "#F5F2EB",
+      "surface": "#EAE4D8",
+      "text": "#111827",
+      "highlightA": "#2563EB",
+      "highlightB": "#1E293B"
+    },
+    "captionStyle": {
+      "id": "dual-font-editorial",
+      "label": "Dual-Font (Inter + Playfair Italic)",
+      "uppercase": false,
+      "backgroundBox": false,
+      "dualFont": true,
+      "keywordHighlight": true
+    },
+    "defaultTransition": "cross-dissolve",
+    "defaultSfxGainDb": -14,
+    "visualStyle": "editorial",
+    "tags": ["Dual-Font", "Paper", "Grid Graphs"],
+    "locked": false
+  },
+  {
+    "id": "tech-saas-walkthrough",
+    "name": "Tech & SaaS Walkthrough",
+    "shortName": "Tech & SaaS",
+    "description": "Apple-clean minimal badges, smooth slow push-in, cursor/UI spotlight zoom.",
+    "themeMode": "light",
+    "fonts": {
+      "primary": "SF Pro Display",
+      "secondary": "Inter"
+    },
+    "colors": {
+      "primary": "#0F172A",
+      "accent": "#3B82F6",
+      "accentSecondary": "#6366F1",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "text": "#0F172A",
+      "highlightA": "#3B82F6",
+      "highlightB": "#6366F1"
+    },
+    "captionStyle": {
+      "id": "apple-clean",
+      "label": "Apple-Clean Minimal Badge",
+      "uppercase": false,
+      "backgroundBox": true,
+      "dualFont": false,
+      "keywordHighlight": false
+    },
+    "defaultTransition": "cross-dissolve",
+    "defaultSfxGainDb": -12,
+    "visualStyle": "minimal-saas",
+    "tags": ["Clean UI", "Push-In", "Spotlight"],
+    "locked": false
+  },
+  {
+    "id": "ali-abdaal-productivity",
+    "name": "Ali Abdaal (Productivity)",
+    "shortName": "Ali Abdaal",
+    "description": "Warm editorial cream canvas, coral orange accents, pastel pills, playing-card chapters & handwritten notes.",
+    "themeMode": "light",
+    "fonts": {
+      "primary": "Georgia",
+      "secondary": "Inter"
+    },
+    "colors": {
+      "primary": "#1F2937",
+      "accent": "#F26B3A",
+      "accentSecondary": "#FDE047",
+      "background": "#FAF8F5",
+      "surface": "#EFEAE4",
+      "text": "#1F2937",
+      "highlightA": "#F26B3A",
+      "highlightB": "#FDE047"
+    },
+    "captionStyle": {
+      "id": "ali-warm-editorial",
+      "label": "Warm Serif + Coral/Highlighter Pills",
+      "uppercase": false,
+      "backgroundBox": true,
+      "dualFont": true,
+      "keywordHighlight": true
+    },
+    "defaultTransition": "cross-dissolve",
+    "defaultSfxGainDb": -11,
+    "visualStyle": "feel-good-productivity",
+    "tags": ["Warm Cream", "Coral", "Pastel Pills"],
+    "locked": false
+  }
+]

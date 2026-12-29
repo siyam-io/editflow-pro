@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0e1015;
+    color: #f1f5f9;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+input[type='range'].spectrum-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  outline: none;
+}
+
+input[type='range'].spectrum-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  background: #6366f1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(99, 102, 241, 0.55);
+  cursor: pointer;
+}
+
+@layer components {
+  .ef-card {
+    @apply rounded-2xl bg-[#161922] border border-white/[0.07] p-3.5;
+  }
+
+  .ef-tile {
+    @apply rounded-2xl bg-[#161922] border border-white/[0.07] p-3 text-left
+      hover:bg-[#1C202B] hover:border-indigo-400/40
+      active:scale-[0.98] disabled:opacity-45 disabled:pointer-events-none transition-all;
+  }
+
+  .ef-hero-btn {
+    @apply w-full rounded-2xl py-3.5 px-4 font-semibold text-[13px] text-white
+      flex items-center justify-center gap-2
+      bg-gradient-to-r from-[#6366F1] via-[#5370F7] to-[#3B82F6]
+      shadow-[0_8px_24px_-8px_rgba(99,102,241,0.75)]
+      hover:brightness-110 active:scale-[0.98]
+      disabled:opacity-50 disabled:pointer-events-none transition-all;
+  }
+
+  .ef-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium
+      bg-[#161922] border border-white/[0.08] text-slate-300
+      hover:bg-[#1E222E] hover:text-white hover:border-indigo-400/40
+      active:scale-[0.97] disabled:opacity-45 transition-all;
+  }
+
+  .sp-card {
+    @apply rounded-2xl bg-[#161922] border border-white/[0.07] p-3;
+  }
+
+  .sp-label {
+    @apply text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-400;
+  }
+
+  .sp-input {
+    @apply w-full bg-[#0E1015] border border-white/[0.1] rounded-xl px-3 py-1.5 text-[11.5px] text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:border-indigo-400 transition-colors;
+  }
+
+  .sp-select {
+    @apply w-full bg-[#0E1015] border border-white/[0.1] rounded-xl px-2.5 py-1.5 text-[11.5px] text-slate-100
+      focus:outline-none focus:border-indigo-400 transition-colors;
+  }
+
+  .sp-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-medium
+      border border-white/[0.09] bg-[#1E222E] text-slate-100
+      hover:bg-[#262B3A] hover:border-white/[0.18]
+      active:scale-[0.98] disabled:opacity-45 disabled:pointer-events-none transition-all;
+  }
+
+  .sp-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-semibold
+      border border-indigo-400/40 bg-indigo-500 text-white
+      hover:bg-indigo-400 active:scale-[0.98]
+      disabled:opacity-45 disabled:pointer-events-none transition-all;
+  }
+
+  .sp-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-medium
+      border border-red-500/30 bg-red-500/15 text-red-300
+      hover:bg-red-500/25 disabled:opacity-45 transition-all;
+  }
+
+  .sp-chip {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-[9.5px] font-medium
+      bg-white/[0.06] border border-white/[0.08] text-slate-300;
+  }
+}
+
+/* Smooth Hover-to-Preview animations for Asset cards */
+@keyframes ef-slide-in {
+  0% { transform: translateX(-8px); opacity: 0.4; }
+  45%, 100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes ef-float-up {
+  0% { transform: translateY(6px); opacity: 0.35; }
+  50%, 100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes ef-pop-scale {
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes ef-burn-sweep {
+  0% { opacity: 0.25; transform: translateX(-35%) scale(1); }
+  50% { opacity: 0.95; transform: translateX(10%) scale(1.15); }
+  100% { opacity: 0.35; transform: translateX(45%) scale(1); }
+}
+@keyframes ef-whip-pan {
+  0% { transform: translateX(-28px); opacity: 0.4; }
+  50% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(28px); opacity: 0.4; }
+}
+@keyframes ef-draw-line {
+  0% { stroke-dashoffset: 48; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.group:hover .ef-anim-slide { animation: ef-slide-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+.group:hover .ef-anim-float { animation: ef-float-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+.group:hover .ef-anim-pop { animation: ef-pop-scale 0.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate; }
+.group:hover .ef-anim-burn { animation: ef-burn-sweep 1.2s ease-in-out infinite; }
+.group:hover .ef-anim-whip { animation: ef-whip-pan 0.75s ease-in-out infinite; }
+.group:hover .ef-anim-draw { stroke-dasharray: 48; animation: ef-draw-line 0.9s ease-out infinite; }

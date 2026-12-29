@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+mcp-server/node_modules/
+
+# Large local video/story assets (not needed for the AE plugin)
+assets/story_01_honeypot/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-23T19:18:39.420Z",
+  "generator": "scripts/generate-assets.mjs",
+  "sfx": {
+    "whoosh": [
+      {
+        "path": "assets/sfx/whoosh/whoosh_soft.wav",
+        "bytes": 62444,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.65
+      },
+      {
+        "path": "assets/sfx/whoosh/whoosh_fast.wav",
+        "bytes": 33644,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.35
+      }
+    ],
+    "ui-click": [
+      {
+        "path": "assets/sfx/ui-click/click_crisp.wav",
+        "bytes": 4364,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.045
+      }
+    ],
+    "pop": [
+      {
+        "path": "assets/sfx/pop/pop_bubble.wav",
+        "bytes": 13484,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.14
+      }
+    ],
+    "riser": [
+      {
+        "path": "assets/sfx/riser/riser_short.wav",
+        "bytes": 144044,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 1.5
+      }
+    ],
+    "impact": [
+      {
+        "path": "assets/sfx/impact/impact_sub.wav",
+        "bytes": 91244,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.95
+      }
+    ],
+    "shutter": [
+      {
+        "path": "assets/sfx/shutter/shutter.wav",
+        "bytes": 17324,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.18
+      }
+    ],
+    "glitch": [
+      {
+        "path": "assets/sfx/glitch/glitch.wav",
+        "bytes": 30764,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.32
+      }
+    ],
+    "beep": [
+      {
+        "path": "assets/sfx/beep/beep.wav",
+        "bytes": 25004,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.26
+      }
+    ],
+    "stamp": [
+      {
+        "path": "assets/sfx/stamp/stamp.wav",
+        "bytes": 33644,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.35
+      }
+    ],
+    "tick": [
+      {
+        "path": "assets/sfx/tick/tick.wav",
+        "bytes": 5804,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.06
+      }
+    ],
+    "card-flip": [
+      {
+        "path": "assets/sfx/card-flip/card_flip_soft.wav",
+        "bytes": 23084,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.24
+      }
+    ],
+    "highlighter": [
+      {
+        "path": "assets/sfx/highlighter/marker_swipe.wav",
+        "bytes": 32684,
+        "sampleRate": 48000,
+        "channels": 1,
+        "bitDepth": 16,
+        "durationSec": 0.34
+      }
+    ]
+  },
+  "overlays": {
+    "paper_texture": {
+      "path": "assets/templates/overlays/paper_texture.png",
+      "bytes": 1927686,
+      "width": 1920,
+      "height": 1080
+    },
+    "film_burn_leak": {
+      "path": "assets/templates/overlays/film_burn_leak.png",
+      "bytes": 2725202,
+      "width": 1920,
+      "height": 1080
+    },
+    "ali_cream_bg": {
+      "path": "assets/templates/overlays/ali_cream_bg.png",
+      "bytes": 1057328,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "icons": {
+    "dark": {
+      "path": "assets/icons/icon-dark.png",
+      "bytes": 458,
+      "width": 46,
+      "height": 46
+    },
+    "light": {
+      "path": "assets/icons/icon-light.png",
+      "bytes": 425,
+      "width": 46,
+      "height": 46
+    }
+  },
+  "clipboardDir": "assets/clipboard"
+}
