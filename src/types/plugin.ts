@@ -111,6 +111,7 @@ export interface TextGradientParams {
   direction: GradientDirection;
   crispEdge: boolean;
   softGlow: boolean;
+  glowPercent?: number;
   dropShadow: boolean;
 }
 

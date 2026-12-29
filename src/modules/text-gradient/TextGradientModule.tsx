@@ -14,6 +14,7 @@ interface GradientPreset {
 }
 
 const GRADIENT_PRESETS: GradientPreset[] = [
+  { id: 'alpha-gw', name: 'Green/White', c1: '#FFFFFF', c2: '#4ADE80', c3: '#15803D', three: true },
   { id: 'mint-pay', name: 'Mint Pay', c1: '#6EE7B7', c2: '#22C55E', c3: '#15803D', three: true },
   { id: 'crimson', name: 'Crimson', c1: '#FCA5A5', c2: '#EF4444', c3: '#991B1B', three: true },
   { id: 'gold', name: 'Gold Rush', c1: '#FEF08A', c2: '#F59E0B', c3: '#B45309', three: true },
@@ -21,7 +22,6 @@ const GRADIENT_PRESETS: GradientPreset[] = [
   { id: 'cyan', name: 'Cyber Cyan', c1: '#A5F3FC', c2: '#06B6D4', c3: '#1D4ED8', three: true },
   { id: 'violet', name: 'Violet', c1: '#E9D5FF', c2: '#A855F7', c3: '#6B21A8', three: true },
   { id: 'fire', name: 'Sunset', c1: '#FDE047', c2: '#F97316', c3: '#DC2626', three: true },
-  { id: 'rose', name: 'Rose Neon', c1: '#FBCFE8', c2: '#EC4899', c3: '#9D174D', three: true },
 ];
 
 const DIRECTIONS: { id: GradientDirection; label: string }[] = [
@@ -39,6 +39,7 @@ export const TextGradientModule: React.FC<ModuleProps> = ({ busyAction, runActio
   const [direction, setDirection] = useState<GradientDirection>('top-bottom');
   const [crispEdge, setCrispEdge] = useState(true);
   const [softGlow, setSoftGlow] = useState(true);
+  const [glowPercent, setGlowPercent] = useState(100);
   const [dropShadow, setDropShadow] = useState(true);
 
   const isBusy = busyAction === 'text-gradient';
@@ -60,7 +61,8 @@ export const TextGradientModule: React.FC<ModuleProps> = ({ busyAction, runActio
         useThreeColors: overrides?.useThreeColors ?? useThreeColors,
         direction,
         crispEdge,
-        softGlow,
+        softGlow: softGlow && glowPercent > 0,
+        glowPercent,
         dropShadow,
       })
     );
@@ -96,7 +98,15 @@ export const TextGradientModule: React.FC<ModuleProps> = ({ busyAction, runActio
             backgroundImage: cssGradient,
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
-            filter: softGlow ? `drop-shadow(0 0 8px ${color2}80)` : undefined,
+            filter:
+              softGlow && glowPercent > 0
+                ? `drop-shadow(0 0 ${Math.round(8 * (glowPercent / 100))}px ${color2}${Math.min(
+                    255,
+                    Math.round(128 * (glowPercent / 100))
+                  )
+                    .toString(16)
+                    .padStart(2, '0')})`
+                : undefined,
           }}
         >
           PAYS YOU
@@ -205,6 +215,25 @@ export const TextGradientModule: React.FC<ModuleProps> = ({ busyAction, runActio
           <span>Shadow</span>
         </label>
       </div>
+
+      {/* Glow Percentage Slider */}
+      {softGlow && (
+        <div className="flex items-center gap-2 text-[9.5px] text-slate-400">
+          <span className="shrink-0 w-10">Glow %</span>
+          <input
+            type="range"
+            min={0}
+            max={200}
+            step={5}
+            value={glowPercent}
+            onChange={(e) => setGlowPercent(Number(e.target.value))}
+            className="flex-1 h-1 accent-emerald-500 bg-white/15 rounded cursor-pointer"
+          />
+          <span className="w-9 text-right font-mono text-emerald-300 tabular-nums shrink-0">
+            {glowPercent}%
+          </span>
+        </div>
+      )}
 
       {/* Apply Button */}
       <button

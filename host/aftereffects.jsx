@@ -1512,6 +1512,8 @@ var EditFlow = $.global.EditFlow;
     var dir = String(p.direction || 'top-bottom');
     var addEdge = (typeof p.crispEdge === 'boolean') ? p.crispEdge : true;
     var addGlow = (typeof p.softGlow === 'boolean') ? p.softGlow : true;
+    var glowPct = (typeof p.glowPercent === 'number' && !isNaN(p.glowPercent)) ? Math.max(0, Math.min(300, p.glowPercent)) : 100;
+    var glowFactor = glowPct / 100;
     var addShadow = (typeof p.dropShadow === 'boolean') ? p.dropShadow : true;
     var t = comp.time;
 
@@ -1609,21 +1611,21 @@ var EditFlow = $.global.EditFlow;
           } catch (bvErr) {}
         }
 
-        // Restrained 2-stage glow so colors stay RICH & SATURATED (no white clipping!)
-        if (addGlow && fx.canAddProperty('ADBE Glo2')) {
+        // Restrained 2-stage glow scaled by Glow % (default 100%)
+        if (addGlow && glowPct > 0 && fx.canAddProperty('ADBE Glo2')) {
           var gl1 = fx.addProperty('ADBE Glo2');
           gl1.name = 'EF_Grad_Glow_Core';
           try {
             gl1.property('ADBE Glo2-0002').setValue(180); // High threshold (0-255 scale)
-            gl1.property('ADBE Glo2-0003').setValue(18);
-            gl1.property('ADBE Glo2-0004').setValue(0.20);
+            gl1.property('ADBE Glo2-0003').setValue(Math.round(18 * (0.4 + 0.6 * glowFactor)));
+            gl1.property('ADBE Glo2-0004').setValue(Math.round(0.20 * glowFactor * 100) / 100);
           } catch (gl1Err) {}
           var gl2 = fx.addProperty('ADBE Glo2');
           gl2.name = 'EF_Grad_Glow_Soft';
           try {
             gl2.property('ADBE Glo2-0002').setValue(150);
-            gl2.property('ADBE Glo2-0003').setValue(75);
-            gl2.property('ADBE Glo2-0004').setValue(0.14);
+            gl2.property('ADBE Glo2-0003').setValue(Math.round(75 * (0.4 + 0.6 * glowFactor)));
+            gl2.property('ADBE Glo2-0004').setValue(Math.round(0.14 * glowFactor * 100) / 100);
           } catch (gl2Err) {}
         }
 
