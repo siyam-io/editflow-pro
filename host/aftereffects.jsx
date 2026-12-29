@@ -2124,4 +2124,140 @@ var EditFlow = $.global.EditFlow;
       return respond(false, 'selectLayerByIndex', 'Select error: ' + e.toString(), null, e.toString());
     }
   };
+
+  /* ───────────────────────────────────────────────────────────────────────────
+   * Module 13: Number Counter Animation (Slider + Source Text Expression)
+   * ─────────────────────────────────────────────────────────────────────────*/
+  function jsEscapeStr(s) {
+    return String(s || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/"/g, '\\"')
+      .replace(/\r/g, '')
+      .replace(/\n/g, '');
+  }
+
+  EF.applyNumberCounter = function (raw) {
+    var p = parsePayload(raw);
+    var comp = getActiveComp();
+    if (!comp) {
+      return respond(false, 'applyNumberCounter', 'Open a composition first.');
+    }
+
+    var startVal = (typeof p.startValue === 'number' && !isNaN(p.startValue)) ? p.startValue : 0;
+    var endVal = (typeof p.endValue === 'number' && !isNaN(p.endValue)) ? p.endValue : 100;
+    var durationMode = String(p.durationMode || 'custom');
+    var durationSec = (typeof p.durationSec === 'number' && p.durationSec > 0.05) ? p.durationSec : 1.5;
+    var decimals = Math.max(0, Math.min(4, Math.floor(Number(p.decimals) || 0)));
+    var useCommas = Boolean(p.useCommas);
+    var prefix = String(p.prefix || '');
+    var suffix = String(p.suffix || '');
+    var easing = String(p.easing || 'ease-out');
+
+    app.beginUndoGroup('EditFlow: Number Counter');
+    try {
+      var lyr = null;
+      var createdNew = false;
+
+      if (comp.selectedLayers && comp.selectedLayers.length > 0 && (comp.selectedLayers[0] instanceof TextLayer)) {
+        lyr = comp.selectedLayers[0];
+      } else {
+        lyr = comp.layers.addText(prefix + String(startVal) + suffix);
+        lyr.name = 'Counter ' + startVal + '->' + endVal;
+        var docProp = lyr.property('ADBE Text Properties').property('ADBE Text Document');
+        var doc = docProp.value;
+        doc.fontSize = Math.round(comp.width * 0.11);
+        doc.fillColor = [0.96, 0.96, 0.96];
+        doc.justification = ParagraphJustification.CENTER_JUSTIFY;
+        docProp.setValue(doc);
+        var tr = lyr.property('ADBE Transform Group');
+        tr.property('ADBE Position').setValue([comp.width / 2, comp.height / 2]);
+        createdNew = true;
+      }
+
+      if (lyr.locked) {
+        return respond(false, 'applyNumberCounter', 'Selected Text layer is locked.');
+      }
+
+      // Compute start & end time
+      var t0 = comp.time;
+      var t1 = t0 + durationSec;
+      if (durationMode === 'layer') {
+        t0 = lyr.inPoint;
+        t1 = lyr.outPoint;
+        if (t1 <= t0) t1 = t0 + durationSec;
+      }
+
+      // Reuse or create Slider Control named EF_Counter
+      var fx = lyr.property('ADBE Effect Parade');
+      var sliderFx = null;
+      if (fx) {
+        for (var fi = 1; fi <= fx.numProperties; fi++) {
+          if (fx.property(fi).name === 'EF_Counter') {
+            sliderFx = fx.property(fi);
+            break;
+          }
+        }
+        if (!sliderFx) {
+          sliderFx = fx.addProperty('ADBE Slider Control');
+          sliderFx.name = 'EF_Counter';
+        }
+      }
+      if (!sliderFx) {
+        return respond(false, 'applyNumberCounter', 'Could not add Slider Control.');
+      }
+
+      var sliderProp = sliderFx.property('ADBE Slider Control-0001');
+      // Remove any existing keyframes on EF_Counter before applying
+      while (sliderProp.numKeys > 0) {
+        sliderProp.removeKey(1);
+      }
+
+      sliderProp.setValueAtTime(t0, startVal);
+      sliderProp.setValueAtTime(t1, endVal);
+
+      if (easing === 'linear') {
+        sliderProp.setInterpolationTypeAtKey(1, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+        sliderProp.setInterpolationTypeAtKey(2, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+      } else if (easing === 'ease-in-out') {
+        var eIn = new KeyframeEase(0, 75);
+        var eOut = new KeyframeEase(0, 75);
+        sliderProp.setInterpolationTypeAtKey(1, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+        sliderProp.setInterpolationTypeAtKey(2, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+        sliderProp.setTemporalEaseAtKey(1, [new KeyframeEase(0, 33)], [eOut]);
+        sliderProp.setTemporalEaseAtKey(2, [eIn], [new KeyframeEase(0, 33)]);
+      } else {
+        // ease-out: snappy start, smooth settle onto the target number
+        sliderProp.setInterpolationTypeAtKey(1, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+        sliderProp.setInterpolationTypeAtKey(2, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+        sliderProp.setTemporalEaseAtKey(1, [new KeyframeEase(0, 33)], [new KeyframeEase(0, 20)]);
+        sliderProp.setTemporalEaseAtKey(2, [new KeyframeEase(0, 88)], [new KeyframeEase(0, 33)]);
+      }
+
+      // ES3-safe Source Text expression
+      var exprLines = [
+        'var v = effect("EF_Counter")("Slider");',
+        'var neg = v < 0 ? "-" : "";',
+        'var absV = Math.abs(v);',
+        'var s = absV.toFixed(' + decimals + ');',
+        useCommas
+          ? 'var parts = s.split("."); parts[0] = parts[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g, ","); s = parts.join(".");'
+          : '',
+        'neg + "' + jsEscapeStr(prefix) + '" + s + "' + jsEscapeStr(suffix) + '";'
+      ];
+      var srcText = lyr.property('ADBE Text Properties').property('ADBE Text Document');
+      srcText.expression = exprLines.join('\n');
+
+      var durLabel = (Math.round((t1 - t0) * 100) / 100) + 's';
+      var actionNote = createdNew ? 'Created "' + lyr.name + '"' : 'Updated "' + lyr.name + '"';
+      return respond(
+        true,
+        'applyNumberCounter',
+        actionNote + ': ' + prefix + startVal + suffix + ' → ' + prefix + endVal + suffix + ' (' + durLabel + ').'
+      );
+    } catch (e) {
+      return respond(false, 'applyNumberCounter', 'Counter error: ' + e.toString(), null, e.toString());
+    } finally {
+      app.endUndoGroup();
+    }
+  };
 })(EditFlow);

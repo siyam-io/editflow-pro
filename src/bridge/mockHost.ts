@@ -6,6 +6,7 @@ import type {
   InspectorUpdateParams,
   LayerGraphData,
   LayerInspectionData,
+  NumberCounterParams,
   QuickEffectParams,
   ShapeParams,
   TaperParams,
@@ -255,6 +256,17 @@ export const mockHost = {
       host: 'MOCK',
       action: 'selectLayerByIndex',
       message: `Mock: Selected layer #${index}.`,
+    };
+  },
+
+  async applyNumberCounter(params: NumberCounterParams): Promise<HostResponse> {
+    await delay(80);
+    const durLabel = params.durationMode === 'layer' ? 'full layer duration' : `${params.durationSec}s`;
+    return {
+      ok: true,
+      host: 'MOCK',
+      action: 'applyNumberCounter',
+      message: `Mock: Animated ${params.prefix}${params.startValue}${params.suffix} → ${params.prefix}${params.endValue}${params.suffix} (${durLabel}).`,
     };
   },
 };

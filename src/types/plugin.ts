@@ -225,3 +225,19 @@ export interface LayerGraphData {
   nodes: GraphNode[];
   edges: GraphEdge[];
 }
+
+/* ── Module 13: Number Counter Animation ── */
+export type CounterDurationMode = 'layer' | 'custom';
+export type CounterEasing = 'ease-out' | 'ease-in-out' | 'linear';
+
+export interface NumberCounterParams {
+  startValue: number;
+  endValue: number;
+  durationMode: CounterDurationMode;
+  durationSec: number;
+  decimals: number;
+  useCommas: boolean;
+  prefix: string;
+  suffix: string;
+  easing: CounterEasing;
+}

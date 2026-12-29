@@ -11,6 +11,7 @@ import { EffectsModule } from '@/modules/effects/EffectsModule';
 import { TextGradientModule } from '@/modules/text-gradient/TextGradientModule';
 import { InspectorModule } from '@/modules/inspector/InspectorModule';
 import { LayerGraphModule } from '@/modules/layer-graph/LayerGraphModule';
+import { NumberCounterModule } from '@/modules/number-counter/NumberCounterModule';
 
 /**
  * Central Plugin Module Registry.
@@ -86,6 +87,13 @@ export const PLUGIN_MODULES: PluginModule[] = [
     shortLabel: 'SRT',
     category: 'text',
     component: SrtCaptionsModule,
+  },
+  {
+    id: 'number-counter',
+    title: 'Number Counter',
+    shortLabel: 'Counter',
+    category: 'animation',
+    component: NumberCounterModule,
   },
   {
     id: 'inspector',

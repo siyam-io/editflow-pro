@@ -15,6 +15,7 @@ import type {
   InspectorUpdateParams,
   LayerGraphData,
   LayerInspectionData,
+  NumberCounterParams,
   QuickEffectParams,
   ShapeParams,
   TaperParams,
@@ -212,5 +213,9 @@ export const hostBridge = {
 
   selectLayerByIndex(index: number): Promise<HostResponse> {
     return callHost('selectLayerByIndex', { index }, () => mockHost.selectLayerByIndex(index));
+  },
+
+  applyNumberCounter(params: NumberCounterParams): Promise<HostResponse> {
+    return callHost('applyNumberCounter', params, () => mockHost.applyNumberCounter(params));
   },
 };
