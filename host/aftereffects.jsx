@@ -2262,4 +2262,240 @@ var EditFlow = $.global.EditFlow;
       app.endUndoGroup();
     }
   };
+
+  /* ───────────────────────────────────────────────────────────────────────────
+   * Module 14: Motion Recipe (JSON Code -> Native Editable AE Animation)
+   * Types: stat-card, bullet-list, highlight-box, progress-bar, chapter-title
+   * ─────────────────────────────────────────────────────────────────────────*/
+  function efEaseOut(prop, t0, v0, t1, v1) {
+    prop.setValueAtTime(t0, v0);
+    prop.setValueAtTime(t1, v1);
+    try {
+      prop.setInterpolationTypeAtKey(1, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+      prop.setInterpolationTypeAtKey(2, KeyframeInterpolationType.BEZIER, KeyframeInterpolationType.BEZIER);
+      var dims = 1;
+      if (prop.propertyValueType === PropertyValueType.ThreeD || prop.propertyValueType === PropertyValueType.ThreeD_SPATIAL) {
+        dims = (prop.propertyValueType === PropertyValueType.ThreeD_SPATIAL) ? 1 : 3;
+      } else if (prop.propertyValueType === PropertyValueType.TwoD) {
+        dims = 2;
+      }
+      var outArr = [];
+      var inArr = [];
+      for (var d = 0; d < dims; d++) {
+        outArr.push(new KeyframeEase(0, 22));
+        inArr.push(new KeyframeEase(0, 86));
+      }
+      prop.setTemporalEaseAtKey(1, outArr, outArr);
+      prop.setTemporalEaseAtKey(2, inArr, inArr);
+    } catch (eErr) {}
+  }
+
+  function efCenterText(lyr, text, size, rgb, justify) {
+    var dp = lyr.property('ADBE Text Properties').property('ADBE Text Document');
+    var td = dp.value;
+    td.text = String(text || '');
+    td.fontSize = size;
+    td.fillColor = rgb;
+    td.applyFill = true;
+    td.justification = justify || ParagraphJustification.CENTER_JUSTIFY;
+    dp.setValue(td);
+  }
+
+  function efMakeRectLayer(comp, name, w, h, roundness, fillRgb, strokeRgb, strokeW, t0, t1, cx, cy) {
+    var s = comp.layers.addShape();
+    s.name = name;
+    var g = s.property('ADBE Root Vectors Group').addProperty('ADBE Vector Group');
+    var c = g.property('ADBE Vectors Group');
+    var r = c.addProperty('ADBE Vector Shape - Rect');
+    r.property('ADBE Vector Rect Size').setValue([w, h]);
+    r.property('ADBE Vector Rect Roundness').setValue(roundness);
+    if (fillRgb) {
+      var f = c.addProperty('ADBE Vector Graphic - Fill');
+      f.property('ADBE Vector Fill Color').setValue(fillRgb);
+    }
+    if (strokeRgb && strokeW > 0) {
+      var st = c.addProperty('ADBE Vector Graphic - Stroke');
+      st.property('ADBE Vector Stroke Color').setValue(strokeRgb);
+      st.property('ADBE Vector Stroke Width').setValue(strokeW);
+    }
+    var tr = s.property('ADBE Transform Group');
+    tr.property('ADBE Anchor Point').setValue([0, 0]);
+    tr.property('ADBE Position').setValue([cx, cy]);
+    s.inPoint = t0;
+    s.outPoint = t1;
+    return s;
+  }
+
+  EF.runMotionRecipe = function (raw) {
+    var p = parsePayload(raw);
+    var rec = p && p.recipe ? p.recipe : p;
+    var comp = getActiveComp();
+    if (!comp) return respond(false, 'runMotionRecipe', 'Open a composition first.');
+    if (!rec || !rec.type) return respond(false, 'runMotionRecipe', 'Recipe missing "type".');
+
+    var type = String(rec.type);
+    var t0 = comp.time;
+    var dur = (typeof rec.duration === 'number' && rec.duration >= 0.3) ? rec.duration : 2.5;
+    var t1 = t0 + dur;
+    var cx = comp.width / 2;
+    var cy = comp.height / 2;
+    var refW = Math.min(comp.width, comp.height);
+    var u = refW / 1080; // scale factor so recipes fit both 16:9 and 9:16 cleanly
+    var accent = hexToRgb01(rec.color || '#4ADE80');
+    var bg = hexToRgb01(rec.bgColor || '#0F131A');
+    var txtRgb = hexToRgb01(rec.textColor || '#F5F5F5');
+    var created = 0;
+
+    app.beginUndoGroup('EditFlow: Motion Recipe (' + type + ')');
+    try {
+      if (type === 'stat-card') {
+        var cardW = Math.round(620 * u);
+        var cardH = Math.round(230 * u);
+        var card = efMakeRectLayer(comp, 'EF_StatCard_BG', cardW, cardH, Math.round(26 * u), bg, accent, Math.max(2, Math.round(3 * u)), t0, t1, cx, cy);
+        efEaseOut(card.property('ADBE Transform Group').property('ADBE Scale'), t0, [85, 85, 100], t0 + 0.45, [100, 100, 100]);
+        efEaseOut(card.property('ADBE Transform Group').property('ADBE Opacity'), t0, 0, t0 + 0.28, 100);
+        created++;
+
+        var bar = efMakeRectLayer(comp, 'EF_StatCard_Accent', Math.round(110 * u), Math.round(6 * u), 3, accent, null, 0, t0, t1, cx, cy + Math.round(78 * u));
+        efEaseOut(bar.property('ADBE Transform Group').property('ADBE Scale'), t0 + 0.15, [0, 100, 100], t0 + 0.65, [100, 100, 100]);
+        created++;
+
+        var fromV = (typeof rec.from === 'number') ? rec.from : 0;
+        var toV = (typeof rec.to === 'number') ? rec.to : 100;
+        var pref = String(rec.prefix || '');
+        var suff = String(rec.suffix || '');
+        var numL = comp.layers.addText(pref + fromV + suff);
+        numL.name = 'EF_StatCard_Number';
+        efCenterText(numL, pref + fromV + suff, Math.round(92 * u), accent, ParagraphJustification.CENTER_JUSTIFY);
+        numL.property('ADBE Transform Group').property('ADBE Position').setValue([cx, cy + Math.round(2 * u)]);
+        numL.inPoint = t0; numL.outPoint = t1;
+        var slFx = numL.property('ADBE Effect Parade').addProperty('ADBE Slider Control');
+        slFx.name = 'EF_Counter';
+        efEaseOut(slFx.property('ADBE Slider Control-0001'), t0 + 0.1, fromV, t0 + Math.min(dur * 0.75, 1.8), toV);
+        var expr = 'var v = Math.round(effect("EF_Counter")("Slider")); var s = String(Math.abs(v)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ","); (v<0?"-":"") + "' + jsEscapeStr(pref) + '" + s + "' + jsEscapeStr(suff) + '";';
+        numL.property('ADBE Text Properties').property('ADBE Text Document').expression = expr;
+        created++;
+
+        var lbl = comp.layers.addText(String(rec.label || 'STAT'));
+        lbl.name = 'EF_StatCard_Label';
+        efCenterText(lbl, String(rec.label || 'STAT'), Math.round(30 * u), txtRgb, ParagraphJustification.CENTER_JUSTIFY);
+        lbl.property('ADBE Transform Group').property('ADBE Position').setValue([cx, cy + Math.round(52 * u)]);
+        lbl.inPoint = t0; lbl.outPoint = t1;
+        efEaseOut(lbl.property('ADBE Transform Group').property('ADBE Opacity'), t0 + 0.2, 0, t0 + 0.55, 90);
+        created++;
+      } else if (type === 'bullet-list') {
+        var items = (rec.items && rec.items.length > 0) ? rec.items : ['Point 1', 'Point 2', 'Point 3'];
+        var stepY = Math.round(96 * u);
+        var startY = cy - ((items.length - 1) * stepY) / 2;
+        var leftX = cx - Math.round(240 * u);
+
+        for (var i = 0; i < items.length; i++) {
+          var bt = t0 + i * 0.35;
+          var by = startY + i * stepY;
+          var dot = comp.layers.addShape();
+          dot.name = 'EF_Bullet_Dot_' + (i + 1);
+          var dc = dot.property('ADBE Root Vectors Group').addProperty('ADBE Vector Group').property('ADBE Vectors Group');
+          var ell = dc.addProperty('ADBE Vector Shape - Ellipse');
+          ell.property('ADBE Vector Ellipse Size').setValue([Math.round(22 * u), Math.round(22 * u)]);
+          dc.addProperty('ADBE Vector Graphic - Fill').property('ADBE Vector Fill Color').setValue(accent);
+          var dtr = dot.property('ADBE Transform Group');
+          dtr.property('ADBE Position').setValue([leftX, by]);
+          efEaseOut(dtr.property('ADBE Scale'), bt, [0, 0, 100], bt + 0.35, [100, 100, 100]);
+          dot.inPoint = bt; dot.outPoint = t1;
+          created++;
+
+          var tl = comp.layers.addText(String(items[i]));
+          tl.name = 'EF_Bullet_Text_' + (i + 1);
+          efCenterText(tl, String(items[i]), Math.round(52 * u), txtRgb, ParagraphJustification.LEFT_JUSTIFY);
+          var ttr = tl.property('ADBE Transform Group');
+          efEaseOut(ttr.property('ADBE Position'), bt, [leftX + Math.round(105 * u), by + Math.round(18 * u)], bt + 0.45, [leftX + Math.round(40 * u), by + Math.round(18 * u)]);
+          efEaseOut(ttr.property('ADBE Opacity'), bt, 0, bt + 0.35, 100);
+          tl.inPoint = bt; tl.outPoint = t1;
+          created++;
+        }
+      } else if (type === 'highlight-box') {
+        var hText = String(rec.text || 'Highlighted point');
+        var tLayer = comp.layers.addText(hText);
+        tLayer.name = 'EF_Highlight_Text';
+        efCenterText(tLayer, hText, Math.round(62 * u), txtRgb, ParagraphJustification.CENTER_JUSTIFY);
+        tLayer.property('ADBE Transform Group').property('ADBE Position').setValue([cx, cy + Math.round(20 * u)]);
+        tLayer.inPoint = t0; tLayer.outPoint = t1;
+
+        var rect = tLayer.sourceRectAtTime(t0, false);
+        var boxW = Math.round((rect.width || 480) + 70 * u);
+        var boxH = Math.round((rect.height || 80) + 34 * u);
+        var hBox = efMakeRectLayer(comp, 'EF_Highlight_Swipe', boxW, boxH, Math.round(14 * u), accent, null, 0, t0, t1, cx, cy);
+        var htr = hBox.property('ADBE Transform Group');
+        // Anchor left edge so it wipes cleanly left -> right
+        htr.property('ADBE Anchor Point').setValue([-boxW / 2, 0]);
+        htr.property('ADBE Position').setValue([cx - boxW / 2, cy]);
+        efEaseOut(htr.property('ADBE Scale'), t0, [0, 100, 100], t0 + 0.55, [100, 100, 100]);
+        hBox.moveAfter(tLayer);
+        efEaseOut(tLayer.property('ADBE Transform Group').property('ADBE Opacity'), t0 + 0.08, 0, t0 + 0.35, 100);
+        created += 2;
+      } else if (type === 'progress-bar') {
+        var pct = (typeof rec.percent === 'number') ? Math.max(0, Math.min(100, rec.percent)) : 75;
+        var trackW = Math.round(700 * u);
+        var trackH = Math.round(34 * u);
+        var track = efMakeRectLayer(comp, 'EF_Bar_Track', trackW, trackH, Math.round(17 * u), bg, null, 0, t0, t1, cx, cy);
+        created++;
+
+        var fillW = Math.max(trackH, Math.round(trackW * (pct / 100)));
+        var fillBar = efMakeRectLayer(comp, 'EF_Bar_Fill', fillW, trackH, Math.round(17 * u), accent, null, 0, t0, t1, cx, cy);
+        var ftr = fillBar.property('ADBE Transform Group');
+        ftr.property('ADBE Anchor Point').setValue([-fillW / 2, 0]);
+        ftr.property('ADBE Position').setValue([cx - trackW / 2, cy]);
+        efEaseOut(ftr.property('ADBE Scale'), t0 + 0.1, [0, 100, 100], t0 + Math.min(dur * 0.7, 1.4), [100, 100, 100]);
+        created++;
+
+        var bLbl = comp.layers.addText(String(rec.label || 'PROGRESS'));
+        bLbl.name = 'EF_Bar_Label';
+        efCenterText(bLbl, String(rec.label || 'PROGRESS'), Math.round(32 * u), txtRgb, ParagraphJustification.LEFT_JUSTIFY);
+        bLbl.property('ADBE Transform Group').property('ADBE Position').setValue([cx - trackW / 2, cy - Math.round(36 * u)]);
+        bLbl.inPoint = t0; bLbl.outPoint = t1;
+        created++;
+
+        var pctL = comp.layers.addText('0%');
+        pctL.name = 'EF_Bar_Percent';
+        efCenterText(pctL, '0%', Math.round(40 * u), accent, ParagraphJustification.RIGHT_JUSTIFY);
+        pctL.property('ADBE Transform Group').property('ADBE Position').setValue([cx + trackW / 2, cy - Math.round(34 * u)]);
+        pctL.inPoint = t0; pctL.outPoint = t1;
+        var pSl = pctL.property('ADBE Effect Parade').addProperty('ADBE Slider Control');
+        pSl.name = 'EF_Counter';
+        efEaseOut(pSl.property('ADBE Slider Control-0001'), t0 + 0.1, 0, t0 + Math.min(dur * 0.7, 1.4), pct);
+        pctL.property('ADBE Text Properties').property('ADBE Text Document').expression = 'Math.round(effect("EF_Counter")("Slider")) + "%";';
+        created++;
+      } else if (type === 'chapter-title') {
+        var line = efMakeRectLayer(comp, 'EF_Chapter_Line', Math.round(420 * u), Math.max(3, Math.round(5 * u)), 3, accent, null, 0, t0, t1, cx, cy + Math.round(48 * u));
+        efEaseOut(line.property('ADBE Transform Group').property('ADBE Scale'), t0 + 0.1, [0, 100, 100], t0 + 0.65, [100, 100, 100]);
+        created++;
+
+        var kick = comp.layers.addText(String(rec.kicker || 'CHAPTER'));
+        kick.name = 'EF_Chapter_Kicker';
+        efCenterText(kick, String(rec.kicker || 'CHAPTER'), Math.round(30 * u), accent, ParagraphJustification.CENTER_JUSTIFY);
+        var ktr = kick.property('ADBE Transform Group');
+        efEaseOut(ktr.property('ADBE Position'), t0, [cx, cy - Math.round(36 * u)], t0 + 0.45, [cx, cy - Math.round(62 * u)]);
+        efEaseOut(ktr.property('ADBE Opacity'), t0, 0, t0 + 0.35, 100);
+        kick.inPoint = t0; kick.outPoint = t1;
+        created++;
+
+        var chTitle = comp.layers.addText(String(rec.title || 'CHAPTER TITLE'));
+        chTitle.name = 'EF_Chapter_Title';
+        efCenterText(chTitle, String(rec.title || 'CHAPTER TITLE'), Math.round(78 * u), txtRgb, ParagraphJustification.CENTER_JUSTIFY);
+        var ctr = chTitle.property('ADBE Transform Group');
+        efEaseOut(ctr.property('ADBE Position'), t0 + 0.08, [cx, cy + Math.round(38 * u)], t0 + 0.55, [cx, cy + Math.round(12 * u)]);
+        efEaseOut(ctr.property('ADBE Opacity'), t0 + 0.08, 0, t0 + 0.4, 100);
+        chTitle.inPoint = t0; chTitle.outPoint = t1;
+        created++;
+      } else {
+        return respond(false, 'runMotionRecipe', 'Unsupported recipe type: ' + type);
+      }
+
+      return respond(true, 'runMotionRecipe', 'Built "' + type + '" (' + created + ' layers, ' + dur + 's).', { layers: created });
+    } catch (e) {
+      return respond(false, 'runMotionRecipe', 'Motion Recipe error: ' + e.toString(), null, e.toString());
+    } finally {
+      app.endUndoGroup();
+    }
+  };
 })(EditFlow);

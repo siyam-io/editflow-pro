@@ -242,3 +242,33 @@ export interface NumberCounterParams {
   suffix: string;
   easing: CounterEasing;
 }
+
+/* ── Module 14: Motion Recipe (Code / JSON -> AE Animation) ── */
+export type MotionRecipeType =
+  | 'stat-card'
+  | 'bullet-list'
+  | 'highlight-box'
+  | 'progress-bar'
+  | 'chapter-title';
+
+export interface MotionRecipePayload {
+  type: MotionRecipeType;
+  title?: string;
+  kicker?: string;
+  label?: string;
+  text?: string;
+  items?: string[];
+  color?: string;
+  bgColor?: string;
+  textColor?: string;
+  duration?: number;
+  from?: number;
+  to?: number;
+  prefix?: string;
+  suffix?: string;
+  percent?: number;
+}
+
+export interface MotionRecipeParams {
+  recipe: MotionRecipePayload;
+}

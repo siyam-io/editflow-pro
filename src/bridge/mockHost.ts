@@ -6,6 +6,7 @@ import type {
   InspectorUpdateParams,
   LayerGraphData,
   LayerInspectionData,
+  MotionRecipeParams,
   NumberCounterParams,
   QuickEffectParams,
   ShapeParams,
@@ -267,6 +268,16 @@ export const mockHost = {
       host: 'MOCK',
       action: 'applyNumberCounter',
       message: `Mock: Animated ${params.prefix}${params.startValue}${params.suffix} → ${params.prefix}${params.endValue}${params.suffix} (${durLabel}).`,
+    };
+  },
+
+  async runMotionRecipe(params: MotionRecipeParams): Promise<HostResponse> {
+    await delay(100);
+    return {
+      ok: true,
+      host: 'MOCK',
+      action: 'runMotionRecipe',
+      message: `Mock: Built "${params.recipe.type}" animation (${params.recipe.duration ?? 2.5}s).`,
     };
   },
 };

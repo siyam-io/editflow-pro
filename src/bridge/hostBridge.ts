@@ -15,6 +15,7 @@ import type {
   InspectorUpdateParams,
   LayerGraphData,
   LayerInspectionData,
+  MotionRecipeParams,
   NumberCounterParams,
   QuickEffectParams,
   ShapeParams,
@@ -217,5 +218,9 @@ export const hostBridge = {
 
   applyNumberCounter(params: NumberCounterParams): Promise<HostResponse> {
     return callHost('applyNumberCounter', params, () => mockHost.applyNumberCounter(params));
+  },
+
+  runMotionRecipe(params: MotionRecipeParams): Promise<HostResponse> {
+    return callHost('runMotionRecipe', params, () => mockHost.runMotionRecipe(params));
   },
 };

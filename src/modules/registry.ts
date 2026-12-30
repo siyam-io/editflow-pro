@@ -12,6 +12,7 @@ import { TextGradientModule } from '@/modules/text-gradient/TextGradientModule';
 import { InspectorModule } from '@/modules/inspector/InspectorModule';
 import { LayerGraphModule } from '@/modules/layer-graph/LayerGraphModule';
 import { NumberCounterModule } from '@/modules/number-counter/NumberCounterModule';
+import { MotionRecipeModule } from '@/modules/motion-recipe/MotionRecipeModule';
 
 /**
  * Central Plugin Module Registry.
@@ -87,6 +88,13 @@ export const PLUGIN_MODULES: PluginModule[] = [
     shortLabel: 'SRT',
     category: 'text',
     component: SrtCaptionsModule,
+  },
+  {
+    id: 'motion-recipe',
+    title: 'Motion Recipe',
+    shortLabel: 'Recipe',
+    category: 'animation',
+    component: MotionRecipeModule,
   },
   {
     id: 'number-counter',
